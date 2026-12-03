@@ -2,18 +2,18 @@
   "assets": {
     "aarch64-darwin": {
       "platform": "macos-arm64",
-      "version": "2026.11.14",
-      "sha256": "76ff289e5ef2ffdeec54ad75275795d3e05699cb74b9f2f656652d3d1ddd7d11"
+      "version": "2026.12.2",
+      "sha256": "b24d58ea19dceb85c19847c6ea9fc8977e215f7f33b05036881703fb509370f9"
     },
     "aarch64-linux": {
       "platform": "linux-arm64-musl",
-      "version": "2026.11.14",
-      "sha256": "bf73525892d7942b881b885867bb028cab98ed528356c4490364eb1001ef9deb"
+      "version": "2026.12.2",
+      "sha256": "2f5c21a6bd097808710a686964959ab9517057518e14d531e319bcf17e230821"
     },
     "x86_64-linux": {
       "platform": "linux-x64-musl",
-      "version": "2026.11.14",
-      "sha256": "86a5c3d8cf3d62b45a10ddd6afe8225bada9423e517ec8df7d589aa7d02c171d"
+      "version": "2026.12.2",
+      "sha256": "8fcf2b2397c9b01c3d1ebd3af93cd1eef100f40d19d8d0c4a3c3e3c80de79a10"
     }
   }
 }
