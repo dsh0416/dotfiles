@@ -3,7 +3,6 @@
 {
   imports = [
     ./desktop-common.nix
-    ../programs/rime-linux.nix
     ../linux/desktop.nix
   ];
 

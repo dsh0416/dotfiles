@@ -144,9 +144,13 @@ through `specialArgs` and Home Manager's `extraSpecialArgs`. Rime needs
 `lazy-nvim-nix.overlays.default` overlay, as before. Darwin Homebrew
 profiles retain the separate `darwinModules.homebrew` activation policy.
 
-Rime's portable file list is shared across platforms. macOS retains its
-versioned copy/reload hook; Linux retains its XDG-managed files. Generated
-Rime state and user dictionaries remain outside these modules.
+Both desktop profiles import `homeModules.rime-ice`. Import this module on its
+own to use Flypy double pinyin with the Chinese dictionary and Emoji mappings
+from `pkgs.rime-ice` in another Home Manager profile. macOS copies
+the source files and reloads Squirrel when they change. Linux installs them in
+the Fcitx5 Rime data directory through Home Manager. Rime manages its compiled
+files and user dictionaries on both platforms. Flypy now learns words in
+`rime_ice.userdb`. Previous learning history stays in `luna_pinyin.userdb`.
 
 TUNA is opt-in. Import `dotfiles.darwinModules.tuna` or
 `dotfiles.nixosModules.tuna` only where the mirror is wanted. The module is

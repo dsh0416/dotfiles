@@ -90,6 +90,7 @@
         neovim = ./home/programs/neovim.nix;
         pi = ./home/programs/pi.nix;
         rime = ./home/programs/rime.nix;
+        rime-ice = ./home/programs/rime-ice.nix;
         rime-linux = ./home/programs/rime-linux.nix;
         starship = ./home/programs/starship.nix;
         zed = ./home/programs/zed.nix;

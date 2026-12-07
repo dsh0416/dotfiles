@@ -4,12 +4,12 @@
 schema:
   schema_id: double_pinyin_flypy
   name: 小鹤双拼
-  version: "1.0"
+  version: "1.1"
   author:
     - double pinyin layout by 鹤
     - Rime schema based on luna_pinyin
   description: |
-    朙月拼音＋小鹤双拼方案。
+    雾凇拼音词库＋小鹤双拼方案。
   dependencies:
     - stroke
 
@@ -19,8 +19,8 @@ switches:
     states: [中文, 西文]
   - name: full_shape
     states: [半角, 全角]
-  - name: simplification
-    states: [漢字, 汉字]
+  - name: zh_hant
+    states: [汉字, 漢字]
   - name: ascii_punct
     states: [。，, ．，]
 
@@ -45,14 +45,20 @@ engine:
     - reverse_lookup_translator
     - script_translator
   filters:
-    - simplifier
+    - simplifier@zh_hant
     - uniquifier
+
+zh_hant:
+  option_name: zh_hant
+  opencc_config: s2t.json
 
 speller:
   alphabet: zyxwvutsrqponmlkjihgfedcba
   delimiter: " '"
   algebra:
     - erase/^xx$/
+    # Uppercase entries in rime_ice would collide with the intermediate key codes below.
+    - erase/^[A-Z]$/
     - derive/^([jqxy])u$/$1v/
     - derive/^([aoe])([ioun])$/$1$1$2/
     - xform/^([aoe])(ng)?$/$1$1$2/
@@ -84,7 +90,7 @@ speller:
     - xlit/QWRTYUIOPSDFGHJKLZXCVBNM/qwrtyuiopsdfghjklzxcvbnm/
 
 translator:
-  dictionary: luna_pinyin
+  dictionary: rime_ice
   prism: double_pinyin_flypy
   preedit_format:
     - xform/([bpmfdtnljqx])n/$1iao/
@@ -136,6 +142,9 @@ punctuator:
 
 key_binder:
   import_preset: default
+  bindings:
+    - { when: always, accept: Control+Shift+4, toggle: zh_hant }
+    - { when: always, accept: Control+Shift+dollar, toggle: zh_hant }
 
 recognizer:
   import_preset: default

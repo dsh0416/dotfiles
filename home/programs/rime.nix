@@ -2,21 +2,29 @@
   config,
   inputs,
   lib,
+  pkgs,
   ...
 }:
 
 let
   managedFiles = lib.mapAttrs' (name: source: lib.nameValuePair "Library/Rime/${name}" source) (
-    (import ./rime-files.nix { inherit inputs; })
+    (import ./rime-files.nix { inherit inputs pkgs; })
     // {
       "squirrel.custom.yaml" = ../../config/rime/squirrel.custom.yaml;
     }
   );
 
   managedConfigVersion =
-    "deploy-hook-version 3\n"
+    "deploy-hook-version 4\n"
     + lib.concatStringsSep "\n" (
-      lib.mapAttrsToList (target: source: "${builtins.hashFile "sha256" source}  ${target}") managedFiles
+      # Store paths already identify package contents without building them during evaluation.
+      lib.mapAttrsToList (
+        target: source:
+        let
+          version = if builtins.isPath source then builtins.hashFile "sha256" source else source;
+        in
+        "${version}  ${target}"
+      ) managedFiles
     );
 
   installManagedFiles = lib.concatStringsSep "\n" (
@@ -35,17 +43,19 @@ let
   );
 in
 {
-  home.file."Library/Rime/.dotfiles-config-version" = {
-    text = managedConfigVersion + "\n";
-    onChange = ''
-      ${installManagedFiles}
+  config = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+    home.file."Library/Rime/.dotfiles-config-version" = {
+      text = managedConfigVersion + "\n";
+      onChange = ''
+        ${installManagedFiles}
 
-      squirrel="/Library/Input Methods/Squirrel.app/Contents/MacOS/Squirrel"
-      if [[ -x "$squirrel" ]]; then
-        "$squirrel" --reload
-      else
-        echo "Squirrel is not installed; skipping Rime deployment." >&2
-      fi
-    '';
+        squirrel="/Library/Input Methods/Squirrel.app/Contents/MacOS/Squirrel"
+        if [[ -x "$squirrel" ]]; then
+          "$squirrel" --reload
+        else
+          echo "Squirrel is not installed; skipping Rime deployment." >&2
+        fi
+      '';
+    };
   };
 }
