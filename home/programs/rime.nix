@@ -1,6 +1,5 @@
 {
   config,
-  inputs,
   lib,
   pkgs,
   ...
@@ -8,7 +7,7 @@
 
 let
   managedFiles = lib.mapAttrs' (name: source: lib.nameValuePair "Library/Rime/${name}" source) (
-    (import ./rime-files.nix { inherit inputs pkgs; })
+    (import ./rime-files.nix { inherit pkgs; })
     // {
       "squirrel.custom.yaml" = ../../config/rime/squirrel.custom.yaml;
     }

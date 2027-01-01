@@ -139,18 +139,24 @@ the consumer so it cannot remove a path while a container is executing it.
 
 System profiles that configure a user environment (`server` and `desktop`)
 require the consumer's Home Manager integration. Keep supplying `username`
-through `specialArgs` and Home Manager's `extraSpecialArgs`. Rime needs
-`inputs.rime-emoji`; Neovim needs `inputs.lazy-nvim-nix` and the
+through `specialArgs` and Home Manager's `extraSpecialArgs`. Neovim needs
+`inputs.lazy-nvim-nix` and the
 `lazy-nvim-nix.overlays.default` overlay, as before. Darwin Homebrew
 profiles retain the separate `darwinModules.homebrew` activation policy.
 
-Both desktop profiles import `homeModules.rime-ice`. Import this module on its
-own to use Flypy double pinyin with the Chinese dictionary and Emoji mappings
-from `pkgs.rime-ice` in another Home Manager profile. macOS copies
-the source files and reloads Squirrel when they change. Linux installs them in
-the Fcitx5 Rime data directory through Home Manager. Rime manages its compiled
-files and user dictionaries on both platforms. Flypy now learns words in
-`rime_ice.userdb`. Previous learning history stays in `luna_pinyin.userdb`.
+Both desktop profiles import `homeModules.rime-ice`. It installs the upstream
+Flypy schema, dictionaries, Lua modules and Emoji mappings from `pkgs.rime-ice`.
+macOS reloads Squirrel when the files change. On Linux, select **Deploy** in
+the Fcitx5 Rime menu after an update to rebuild the compiled files. Rime keeps
+learned words in `rime_ice.userdb`.
+
+In Chinese mode, use `ADgdnd` for AD钙奶, `uUriyt` for 明 (日 + 月),
+`R123.45` for Chinese numerals and currency, `Vhelp` for the symbol index,
+and `U4e2d` for 中. A leading backtick starts stroke lookup. A backtick
+after a syllable filters candidates by component. For example, type
+`` da`lslsls `` for 龘 (three 龍 components). The extended `41448` character
+table follows `8105` so common readings keep their weights. Press
+`Ctrl+Shift+4` to toggle traditional Chinese.
 
 TUNA is opt-in. Import `dotfiles.darwinModules.tuna` or
 `dotfiles.nixosModules.tuna` only where the mirror is wanted. The module is

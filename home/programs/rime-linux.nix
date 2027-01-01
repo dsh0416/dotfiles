@@ -1,5 +1,4 @@
 {
-  inputs,
   lib,
   pkgs,
   ...
@@ -28,6 +27,6 @@
     # Manage individual data files so Fcitx5 Rime can write its build and user dictionaries.
     xdg.dataFile = lib.mapAttrs' (
       name: source: lib.nameValuePair "fcitx5/rime/${name}" { inherit source; }
-    ) (import ./rime-files.nix { inherit inputs pkgs; });
+    ) (import ./rime-files.nix { inherit pkgs; });
   };
 }

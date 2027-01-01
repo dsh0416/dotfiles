@@ -1,4 +1,15 @@
-# encoding: utf-8
-
 patch:
-  __include: emoji_suggestion:/patch
+  # A leading backtick starts stroke lookup. After a syllable it is Ice's auxiliary code.
+  "schema/dependencies/+": [stroke]
+  "engine/translators/@before 1": reverse_lookup_translator
+  "recognizer/patterns/reverse_lookup": "^`[hspnz]*'?$"
+  reverse_lookup:
+    dictionary: stroke
+    enable_completion: true
+    prefix: "`"
+    suffix: "'"
+    tips: 〔笔画〕
+    preedit_format:
+      - xlit/hspnz/一丨丿丶乙/
+    comment_format:
+      - xform/([nl])v/$1ü/

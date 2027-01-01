@@ -19,10 +19,6 @@
       url = "github:josh/lazy-nvim-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    rime-emoji = {
-      url = "github:rime/rime-emoji";
-      flake = false;
-    };
   };
 
   outputs =

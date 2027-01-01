@@ -132,30 +132,13 @@
         "type": "github"
       }
     },
-    "rime-emoji": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1791395966,
-        "narHash": "sha256-fS9Or4/I8c0N7GFM5JH7p/ficU8+XXUIGnu3d5i9vAI=",
-        "owner": "rime",
-        "repo": "rime-emoji",
-        "rev": "39d232996de79a95d7bf4b5e8533feed5326b075",
-        "type": "github"
-      },
-      "original": {
-        "owner": "rime",
-        "repo": "rime-emoji",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "comin": "comin",
         "home-manager": "home-manager",
         "lazy-nvim-nix": "lazy-nvim-nix",
         "nix-darwin": "nix-darwin",
-        "nixpkgs": "nixpkgs_2",
-        "rime-emoji": "rime-emoji"
+        "nixpkgs": "nixpkgs_2"
       }
     },
     "treefmt-nix": {

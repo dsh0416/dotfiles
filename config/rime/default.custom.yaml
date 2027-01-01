@@ -1,7 +1,15 @@
 patch:
+  __include: rime_ice_suggestion:/
   schema_list:
     - schema: double_pinyin_flypy
   "menu/page_size": 9
+  "punctuator/half_shape/[": [ "「", "『", "【", "〔", "［" ]
+  "punctuator/half_shape/]": [ "」", "』", "】", "〕", "］" ]
+  "punctuator/full_shape/[": [ "「", "『", "【", "〔", "［" ]
+  "punctuator/full_shape/]": [ "」", "』", "】", "〕", "］" ]
+  # Keep the quote keys available while composing a phrase.
+  "key_binder/select_first_character": Control+bracketleft
+  "key_binder/select_last_character": Control+bracketright
   "switcher/hotkeys":
     - Control+grave
     - Control+Shift+grave
